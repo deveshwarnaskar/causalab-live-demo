@@ -1,0 +1,6 @@
+{"version":1,"runtime":"python","entry":"app.py","allow_paths":["app.py","fees.py","inventory.py"],"cases":[
+{"id":"paired_fault","group":"repro","input":{"qty":3,"price":100,"stock":5},"expected":{"total":300,"stock":2}},
+{"id":"zero_order","group":"regression","input":{"qty":0,"price":120,"stock":9},"expected":{"total":0,"stock":9}},
+{"id":"holdout_one","group":"holdout","input":{"qty":1,"price":47,"stock":11},"expected":{"total":47,"stock":10}},
+{"id":"holdout_many","group":"holdout","input":{"qty":7,"price":19,"stock":8},"expected":{"total":133,"stock":1}}
+]}

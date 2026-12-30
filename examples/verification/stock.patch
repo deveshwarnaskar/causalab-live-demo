@@ -1,0 +1,7 @@
+diff --git a/inventory.py b/inventory.py
+--- a/inventory.py
++++ b/inventory.py
+@@ -1,2 +1,2 @@
+ def remaining(stock, qty):
+-    return stock + qty
++    return stock - qty

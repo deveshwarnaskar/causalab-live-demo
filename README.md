@@ -1,0 +1,2 @@
+# CausaLab public verification demo
+Public, synthetic fixture only. The private development repository and provider credentials are not included. Open the Pages site for the recorded evaluation. The GitHub Actions workflow executes the actual verifier on a fresh hosted standard runner with no model key, no deployment privileges, and the same external contract. Repository owners can manually rerun it under Actions; public visitors can inspect logs. This is not a public arbitrary-code execution service. The private local CLI supports live AI repair.

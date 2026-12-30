@@ -1,0 +1,7 @@
+diff --git a/fees.py b/fees.py
+--- a/fees.py
++++ b/fees.py
+@@ -1,2 +1,2 @@
+ def total(qty, price):
+-    return qty * price * 2
++    return qty * price

@@ -1,0 +1,29 @@
+name: Live independent verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - name: Reproduce and verify real candidate patches
+        run: |
+          d="$(mktemp -d)"
+          cp examples/verification/fixture/*.py "$d"
+          git -C "$d" init -q
+          git -C "$d" add .
+          git -C "$d" -c user.name=Demo -c user.email=demo@example.invalid commit -qm baseline
+          python3 -m causalab.verify_cli patches --repo "$d" --contract examples/verification/contract.json --candidate human=examples/verification/fee.patch --candidate human=examples/verification/stock.patch --candidate human=examples/verification/overfit.patch --output verification-run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independently-verified-evidence
+          path: verification-run/
+          retention-days: 1
