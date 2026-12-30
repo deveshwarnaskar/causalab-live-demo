@@ -1,6 +1,12 @@
 name: Live independent verification
+run-name: CausaLab verification ${{ inputs.request_id || github.run_id }}
 on:
   workflow_dispatch:
+    inputs:
+      request_id:
+        description: Optional CLI request identifier
+        required: false
+        type: string
   push:
     branches: [main]
 permissions:
